@@ -1,0 +1,34 @@
+# Generic graph tools available for ALL systems
+# These tools work independently of domain-specific logic
+
+tools:
+  - id: "find_similar_nodes"
+    exposed_name: "find_similar_nodes"
+    description: "Find nodes with names similar to a search term (fuzzy matching). Use when user provides partial or misspelled names. Returns candidates with similarity scores."
+    entrypoint: "core.tools.generic_graph_tools:FindSimilarNodesTool"
+    enabled: true
+    
+  - id: "get_nodes_with_property"
+    exposed_name: "get_nodes_with_property"
+    description: "Get all nodes that have a specific property present (regardless of value). Use to find nodes with certain metadata fields."
+    entrypoint: "core.tools.generic_graph_tools:GetNodesWithPropertyTool"
+    enabled: true
+    
+  - id: "get_nodes_by_property"
+    exposed_name: "get_nodes_by_property"
+    description: "Get all nodes that have a specific property value. Use to filter nodes by any property (e.g., status='active', owner='john')."
+    entrypoint: "core.tools.generic_graph_tools:GetNodesByPropertyTool"
+    enabled: true
+    
+  - id: "get_connected_nodes"
+    exposed_name: "get_connected_nodes"
+    description: "Get all nodes connected to a given node via relationships. Filter by relationship type and direction (in/out/both)."
+    entrypoint: "core.tools.generic_graph_tools:GetConnectedNodesTool"
+    enabled: true
+    
+  - id: "get_edges_of_node"
+    exposed_name: "get_edges_of_node"
+    description: "Get all edges/relationships connected to a node. Optionally filter by edge type. Returns edge details and properties."
+    entrypoint: "core.tools.generic_graph_tools:GetEdgesOfNodeTool"
+    enabled: true
+

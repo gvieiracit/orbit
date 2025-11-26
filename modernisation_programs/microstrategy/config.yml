@@ -1,0 +1,56 @@
+# Modernisation Program Configuration
+modernisation_program_id: "microstrategy"
+
+# Neo4J Database Configuration
+uri: "bolt://localhost:7687"
+user: "neo4j"
+password_env: "ORBIT_MSTR_GRAPH_PASSWORD"
+database: "neo4j"
+max_connection_lifetime: 3600
+max_connection_pool_size: 50
+connection_acquisition_timeout: 60
+
+# Security settings
+encrypted: false
+
+# Ontology discovery settings
+ontology_sample_size: 100
+
+# Tools Configuration
+tools:
+  - id: "mstr_graph_processor"
+    exposed_name: "graph_processor"
+    description: "Apply create/update operations to the MicroStrategy graph. Use this to process incoming text and extract entities, relationships, and metadata. This tool handles deduplication and maintains graph consistency."
+    entrypoint: "modernisation_programs.microstrategy.tools.graph_processor:GraphProcessorTool"
+    enabled: true
+    
+  - id: "mstr_graph_retrieval"
+    exposed_name: "graph_retrieval"
+    description: "Query the MicroStrategy graph for nodes, relationships and paths. Use this to find information about reports, datasets, users, and their connections. Supports flexible Cypher queries."
+    entrypoint: "modernisation_programs.microstrategy.tools.graph_retrieval:GraphRetrievalTool"
+    enabled: true
+    
+  - id: "mstr_lineage"
+    exposed_name: "lineage_explorer"
+    description: "Explore upstream and downstream lineage for a given object. Shows dependencies and impacts. Use this to trace data flows and understand how changes will affect downstream consumers."
+    entrypoint: "modernisation_programs.microstrategy.tools.lineage:LineageTool"
+    enabled: true
+    
+  - id: "mstr_usage_stats"
+    exposed_name: "usage_statistics"
+    description: "Retrieve usage statistics and access patterns for MicroStrategy objects. Shows who accesses what, how often, and when. Useful for identifying unused or heavily-used assets."
+    entrypoint: "modernisation_programs.microstrategy.tools.usage_stats:UsageStatsTool"
+    enabled: false
+  
+  - id: "mstr_report_dependencies"
+    exposed_name: "report_dependencies"
+    description: "Get ALL dependencies for a report (tables, attributes, metrics, facts). MOST EFFICIENT for 'What tables does report X use?' Uses optimized multi-path Cypher queries."
+    entrypoint: "modernisation_programs.microstrategy.tools.report_dependencies:ReportDependenciesTool"
+    enabled: true
+  
+  - id: "mstr_table_impact"
+    exposed_name: "table_impact_analysis"
+    description: "Find ALL reports affected by table changes. MOST EFFICIENT for 'What breaks if table X changes?' Traces backwards from table to all dependent reports."
+    entrypoint: "modernisation_programs.microstrategy.tools.table_impact:TableImpactTool"
+    enabled: true
+

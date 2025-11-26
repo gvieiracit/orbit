@@ -1,0 +1,36 @@
+# Orbit Configuration
+# Main configuration file for Orbit system
+
+# LLM Configuration
+llm:
+  provider: "openai"
+  model: "claude-4.5"  # Changed from "gpt5" - use "gpt-4" or "gpt-4o" (both work)
+  temperature: 0.7
+  max_tokens: 4096
+  timeout: 120
+  retries: 2
+  api_key_env: "ORBIT_LLM_API_KEY"
+  base_url: "https://flow.ciandt.com/flow-llm-proxy/v1"
+
+# Logging Configuration
+logging:
+  # level is configured via ORBIT_LOG_LEVEL environment variable
+  # Options: DEBUG, INFO, WARNING, ERROR, CRITICAL (default: INFO)
+  format: "text"
+  output: "stdout"
+
+# Feature Flags
+features:
+  enable_caching: true
+  enable_metrics: true
+  enable_tracing: false
+
+# Environment
+environment: "development"
+
+# Modernisation Programs Configuration
+modernisation_programs:
+  - id: "microstrategy"
+    label: "MicroStrategy"
+    path: "modernisation_programs/microstrategy"
+    enabled: true
